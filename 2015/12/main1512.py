@@ -27,7 +27,7 @@ def count(doc):
 def main():
     with open('input.txt') as inputtxt:
         doc = json.load(inputtxt)
-        print("Part one: ", count(doc))
+        print("Part two: ", count(doc))
 
 
 if __name__ == "__main__":
