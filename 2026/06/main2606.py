@@ -14,18 +14,16 @@ def main():
 
         edges = {}
         for line in lines:
-            dot, b = line[:-1].split("-")
-            vx1 = int(dot)
+            vx1_str, b = line[:-1].split("-")
+            vx1 = int(vx1_str)
             if vx1 not in edges:
                 edges[vx1] = []
-            vx2s = b.split(",")
-            for vx2_str in vx2s:
+            for vx2_str in b.split(","):
                 vx2 = int(vx2_str)
-                edges[vx1].append(vx2)
                 if vx2 not in edges:
-                    edges[vx2] = [vx1]
-                else:
-                    edges[vx2].append(vx1)
+                    edges[vx2] = []
+                edges[vx1].append(vx2)
+                edges[vx2].append(vx1)
 
         corners = set()
         side = set()
